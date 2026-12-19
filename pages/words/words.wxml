@@ -1,0 +1,136 @@
+<!-- 可可英语 - 牛津3000词汇页面 -->
+<view class="page-container">
+  <!-- 顶部横幅 -->
+  <view class="words-banner">
+    <image class="pony-icon" src="/images/pony-happy.png" mode="aspectFit"></image>
+    <view class="banner-text">
+      <text class="banner-title">📖 牛津3000核心词汇</text>
+      <text class="banner-subtitle">掌握核心词汇，英语学习事半功倍</text>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-number">{{words.length}}</text>
+      <text class="stat-label">总词汇</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{learnedWords.length}}</text>
+      <text class="stat-label">已学习</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{words.length > 0 ? Math.round(learnedWords.length / words.length * 100) : 0}}%</text>
+      <text class="stat-label">掌握度</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索单词..." value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="filterWords" confirm-type="search"></input>
+      <text class="search-clear" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 级别筛选 -->
+  <scroll-view class="level-tabs" scroll-x="true" show-scrollbar="false">
+    <view 
+      class="level-tab {{selectedLevel === 'all' ? 'active' : ''}}" 
+      bindtap="selectLevel" 
+      data-level="all"
+    >全部</view>
+    <view 
+      class="level-tab level-a1 {{selectedLevel === 'A1' ? 'active' : ''}}" 
+      bindtap="selectLevel" 
+      data-level="A1"
+    >🟢 A1 入门</view>
+    <view 
+      class="level-tab level-a2 {{selectedLevel === 'A2' ? 'active' : ''}}" 
+      bindtap="selectLevel" 
+      data-level="A2"
+    >🔵 A2 基础</view>
+    <view 
+      class="level-tab level-b1 {{selectedLevel === 'B1' ? 'active' : ''}}" 
+      bindtap="selectLevel" 
+      data-level="B1"
+    >🟡 B1 中级</view>
+    <view 
+      class="level-tab level-b2 {{selectedLevel === 'B2' ? 'active' : ''}}" 
+      bindtap="selectLevel" 
+      data-level="B2"
+    >🔴 B2 中高级</view>
+  </scroll-view>
+
+  <!-- 词汇列表 -->
+  <view class="words-list">
+    <view
+      class="word-item {{learnedWords.includes(item.word) ? 'learned' : ''}}"
+      wx:for="{{filteredWords}}"
+      wx:key="index"
+      wx:for-index="index"
+      bindtap="openWordDetail"
+      data-index="{{index}}"
+    >
+      <view class="word-main">
+        <text class="word-text">{{item.word}}</text>
+        <text class="word-pos">{{item.pos}}</text>
+      </view>
+      <view class="word-actions">
+        <view class="word-speak-btn" catchtap="playWordAudio" data-index="{{index}}">
+          <text>🔊</text>
+        </view>
+        <view class="word-level" style="background: {{getLevelColor(item.level)}}20; color: {{getLevelColor(item.level)}}">
+          <text>{{item.level}}</text>
+        </view>
+      </view>
+      <text class="word-checked" wx:if="{{learnedWords.includes(item.word)}}">✓</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{filteredWords.length === 0}}">
+    <image class="empty-icon" src="/images/pony-upload.png" mode="aspectFit"></image>
+    <text class="empty-text">没有找到匹配的单词</text>
+  </view>
+
+  <!-- 单词详情弹窗 -->
+  <view class="detail-overlay" wx:if="{{showDetail}}" bindtap="closeDetail"></view>
+  <view class="word-detail" wx:if="{{showDetail}}">
+    <view class="detail-header">
+      <view class="detail-title-area">
+        <text class="detail-word">{{currentWord.word}}</text>
+        <text class="detail-pos">{{currentWord.pos}}</text>
+        <view class="detail-speak-btn" bindtap="playDetailAudio">
+          <text>🔊 朗读</text>
+        </view>
+      </view>
+      <view class="detail-level-badge" style="background: {{getLevelColor(currentWord.level)}}20; color: {{getLevelColor(currentWord.level)}}">
+        {{currentWord.level}}
+      </view>
+      <view class="detail-close" bindtap="closeDetail">✕</view>
+    </view>
+    <scroll-view class="detail-body" scroll-y="true">
+      <view class="detail-section">
+        <text class="detail-section-title">📝 基本信息</text>
+        <view class="info-row">
+          <text class="info-label">单词</text>
+          <text class="info-value">{{currentWord.word}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">词性</text>
+          <text class="info-value">{{currentWord.pos}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">释义</text>
+          <text class="info-value">{{currentWord.meaning}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">CEFR级别</text>
+          <text class="info-value">{{currentWord.level}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,262 @@
+<!-- 可可英语 - 语法参考页面 -->
+<view class="page-container">
+  <!-- 顶部横幅 -->
+  <view class="grammar-banner">
+    <image class="pony-icon" src="/images/pony-grammar.png" mode="aspectFit"></image>
+    <view class="banner-text">
+      <text class="banner-title">📚 语法宝典</text>
+      <text class="banner-subtitle">系统学习英语语法知识</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索语法点..." value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="doSearch" confirm-type="search"></input>
+      <text class="search-clear" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 语法分类标签 -->
+  <scroll-view class="category-tabs" scroll-x="true" show-scrollbar="false">
+    <view 
+      class="category-tab {{selectedCategory === 'all' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="all"
+    >全部</view>
+    <view 
+      class="category-tab {{selectedCategory === 'tense' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="tense"
+    >⏰ 时态</view>
+    <view 
+      class="category-tab {{selectedCategory === 'clause' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="clause"
+    >📎 从句</view>
+    <view 
+      class="category-tab {{selectedCategory === 'voice' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="voice"
+    >🔊 语态</view>
+    <view 
+      class="category-tab {{selectedCategory === 'mood' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="mood"
+    >💭 语气</view>
+    <view 
+      class="category-tab {{selectedCategory === 'part-of-speech' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="part-of-speech"
+    >📝 词性</view>
+    <view 
+      class="category-tab {{selectedCategory === 'sentence-structure' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="sentence-structure"
+    >🏗️ 句型</view>
+    <view 
+      class="category-tab {{selectedCategory === 'punctuation' ? 'active' : ''}}" 
+      bindtap="selectCategory" 
+      data-category="punctuation"
+    >🔖 标点</view>
+  </scroll-view>
+
+  <!-- 6天搞定英语所有语法 - 章节列表 -->
+  <view class="extracted-section">
+    <view class="extracted-section-header">
+      <text class="extracted-section-title">📖 6天搞定英语所有语法</text>
+      <text class="extracted-section-subtitle">共{{extractedChapters.length}}个章节 · 系统语法框架</text>
+    </view>
+    <view class="extracted-chapter-list">
+      <view 
+        class="extracted-chapter-item" 
+        wx:for="{{extractedChapters}}" 
+        wx:key="id" 
+        bindtap="openExtractedDetail" 
+        data-id="{{item.id}}"
+      >
+        <view class="chapter-index">{{index + 1}}</view>
+        <view class="chapter-info">
+          <text class="chapter-title">{{item.title}}</text>
+          <text class="chapter-difficulty">
+            <text wx:if="{{item.difficulty === 1}}">⭐ 基础</text>
+            <text wx:elif="{{item.difficulty === 2}}">⭐⭐ 进阶</text>
+            <text wx:else>⭐⭐⭐ 高级</text>
+          </text>
+        </view>
+        <text class="chapter-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 语法列表 -->
+  <view class="grammar-list">
+    <view 
+      class="grammar-item" 
+      wx:for="{{filteredGrammar}}" 
+      wx:key="id" 
+      bindtap="openGrammarDetail" 
+      data-id="{{item.id}}"
+    >
+      <view class="grammar-item-header">
+        <text class="grammar-item-icon">{{item.icon}}</text>
+        <view class="grammar-item-info">
+          <text class="grammar-item-title">{{item.title}}</text>
+          <text class="grammar-item-desc">{{item.shortDesc}}</text>
+        </view>
+        <text class="grammar-item-arrow">›</text>
+      </view>
+      <view class="grammar-item-tags">
+        <text class="grammar-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6天搞定语法章节详情弹窗 -->
+  <view class="detail-overlay" wx:if="{{showExtractedDetail}}" bindtap="closeExtractedDetail"></view>
+  <view class="grammar-detail" wx:if="{{showExtractedDetail}}">
+    <view class="detail-header">
+      <text class="detail-icon">📖</text>
+      <view class="detail-title-area">
+        <text class="detail-title">{{currentExtractedDetail.title}}</text>
+        <text class="detail-level">
+          <text wx:if="{{currentExtractedDetail.difficulty === 1}}">⭐ 基础</text>
+          <text wx:elif="{{currentExtractedDetail.difficulty === 2}}">⭐⭐ 进阶</text>
+          <text wx:else>⭐⭐⭐ 高级</text>
+        </text>
+      </view>
+      <view class="detail-close" bindtap="closeExtractedDetail">✕</view>
+    </view>
+    
+    <scroll-view class="detail-body" scroll-y="true">
+      <!-- 基本概念 -->
+      <view class="detail-section" wx:if="{{currentExtractedDetail.concept}}">
+        <text class="detail-section-title">📖 基本概念</text>
+        <text class="detail-section-content">{{currentExtractedDetail.concept}}</text>
+      </view>
+
+      <!-- 核心规则 -->
+      <view class="detail-section" wx:if="{{currentExtractedDetail.rules && currentExtractedDetail.rules.length > 0}}">
+        <text class="detail-section-title">📋 核心规则</text>
+        <view class="rule-list">
+          <view class="rule-item" wx:for="{{currentExtractedDetail.rules}}" wx:for-item="rule" wx:key="*this">
+            <text class="rule-bullet">•</text>
+            <text class="rule-text">{{rule}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 例句 -->
+      <view class="detail-section" wx:if="{{currentExtractedDetail.examples && currentExtractedDetail.examples.length > 0}}">
+        <text class="detail-section-title">💡 例句</text>
+        <view class="example-list">
+          <view class="example-item" wx:for="{{currentExtractedDetail.examples}}" wx:for-item="example" wx:key="*this">
+            <text class="example-en">{{example.en}}</text>
+            <text class="example-cn">{{example.cn}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 常见错误 -->
+      <view class="detail-section" wx:if="{{currentExtractedDetail.commonMistakes && currentExtractedDetail.commonMistakes.length > 0}}">
+        <text class="detail-section-title">⚠️ 常见错误</text>
+        <view class="mistake-list">
+          <view class="mistake-item" wx:for="{{currentExtractedDetail.commonMistakes}}" wx:for-item="mistake" wx:key="*this">
+            <text class="mistake-wrong">❌ {{mistake.wrong}}</text>
+            <text class="mistake-correct">✅ {{mistake.correct}}</text>
+            <text class="mistake-reason">{{mistake.reason}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 完整内容（兜底） -->
+      <view class="detail-section" wx:if="{{currentExtractedDetail.content && !currentExtractedDetail.concept && !currentExtractedDetail.rules}}">
+        <text class="detail-section-title">📖 章节内容</text>
+        <text class="detail-section-content">{{currentExtractedDetail.content}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 语法详情弹窗 -->
+  <view class="detail-overlay" wx:if="{{showDetail}}" bindtap="closeDetail"></view>
+  <view class="grammar-detail" wx:if="{{showDetail}}">
+    <view class="detail-header">
+      <text class="detail-icon">{{currentDetail.icon}}</text>
+      <view class="detail-title-area">
+        <text class="detail-title">{{currentDetail.title}}</text>
+        <text class="detail-level">{{currentDetail.level}}</text>
+      </view>
+      <view class="detail-close" bindtap="closeDetail">✕</view>
+    </view>
+    
+    <scroll-view class="detail-body" scroll-y="true">
+      <!-- 基本概念 -->
+      <view class="detail-section">
+        <text class="detail-section-title">📖 基本概念</text>
+        <text class="detail-section-content">{{currentDetail.concept}}</text>
+      </view>
+
+      <!-- 核心规则 -->
+      <view class="detail-section">
+        <text class="detail-section-title">📋 核心规则</text>
+        <view class="rule-list">
+          <view class="rule-item" wx:for="{{currentDetail.rules}}" wx:for-item="rule" wx:key="*this">
+            <text class="rule-bullet">•</text>
+            <text class="rule-text">{{rule}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 例句 -->
+      <view class="detail-section">
+        <text class="detail-section-title">💡 例句</text>
+        <view class="example-list">
+          <view class="example-item" wx:for="{{currentDetail.examples}}" wx:for-item="example" wx:key="*this">
+            <text class="example-en">{{example.en}}</text>
+            <text class="example-cn">{{example.cn}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 常见错误 -->
+      <view class="detail-section" wx:if="{{currentDetail.commonMistakes && currentDetail.commonMistakes.length > 0}}">
+        <text class="detail-section-title">⚠️ 常见错误</text>
+        <view class="mistake-list">
+          <view class="mistake-item" wx:for="{{currentDetail.commonMistakes}}" wx:for-item="mistake" wx:key="*this">
+            <text class="mistake-wrong">❌ {{mistake.wrong}}</text>
+            <text class="mistake-correct">✅ {{mistake.correct}}</text>
+            <text class="mistake-reason">{{mistake.reason}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 练习题 -->
+      <view class="detail-section" wx:if="{{currentDetail.exercises && currentDetail.exercises.length > 0}}">
+        <text class="detail-section-title">✏️ 小练习</text>
+        <view class="exercise-list">
+          <view class="exercise-item" wx:for="{{currentDetail.exercises}}" wx:for-item="exercise" wx:key="index">
+            <text class="exercise-question">{{exercise.question}}</text>
+            <view class="exercise-options">
+              <view 
+                class="exercise-option {{exercise.selected === index ? 'selected' : ''}} {{exercise.showAnswer && exercise.correct === index ? 'correct' : ''}} {{exercise.showAnswer && exercise.selected === index && exercise.correct !== index ? 'wrong' : ''}}" 
+                wx:for="{{exercise.options}}" 
+                wx:for-index="optIndex" 
+                wx:key="*this"
+                bindtap="selectExerciseOption"
+                data-eidx="{{index}}"
+                data-oidx="{{optIndex}}"
+              >{{item}}</view>
+            </view>
+            <view class="exercise-result" wx:if="{{exercise.showAnswer}}">
+              <text class="exercise-feedback {{exercise.selected === exercise.correct ? 'correct' : 'wrong'}}">
+                {{exercise.selected === exercise.correct ? '✅ 回答正确！' : '❌ 正确答案是：' + exercise.options[exercise.correct]}}
+              </text>
+              <text class="exercise-explanation">{{exercise.explanation}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

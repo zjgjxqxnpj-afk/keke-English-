@@ -1,0 +1,146 @@
+<!-- 可可英语 - 造句页面 -->
+<view class="page-container">
+  
+  <!-- 模式切换胶囊 -->
+  <view class="mode-switcher">
+    <view class="mode-capsule {{currentMode === 'progressive' ? 'active' : ''}}" bindtap="switchMode" data-mode="progressive">
+      <text class="mode-icon">📈</text>
+      <text class="mode-label">渐进式造句</text>
+    </view>
+    <view class="mode-capsule {{currentMode === 'guided' ? 'active' : ''}}" bindtap="switchMode" data-mode="guided">
+      <text class="mode-icon">🔄</text>
+      <text class="mode-label">引导造句</text>
+    </view>
+  </view>
+
+  <!-- ==================== 渐进式造句 ==================== -->
+  <block wx:if="{{currentMode === 'progressive' && currentSentence}}">
+    <view class="progressive-panel">
+      
+      <!-- 目标句展示 -->
+      <view class="target-sentence-card">
+        <view class="target-label">🎯 目标句子</view>
+        <view class="target-english">{{currentSentence.english}}</view>
+        <view class="target-chinese">{{currentSentence.chinese}}</view>
+      </view>
+
+      <!-- 渐进步骤 -->
+      <view class="steps-container">
+        <view class="step-item" wx:for="{{progressiveSteps}}" wx:key="index" wx:for-index="idx">
+          <!-- 步骤标题 -->
+          <view class="step-header">
+            <view class="step-badge {{stepResults[idx].status === 'completed' ? 'done' : ''}}">
+              <text wx:if="{{stepResults[idx].status === 'completed'}}">✓</text>
+              <text wx:else>{{idx + 1}}</text>
+            </view>
+            <text class="step-hint">{{item.hint}}</text>
+          </view>
+          
+          <!-- 输入框 -->
+          <view class="step-input-row">
+            <input class="step-input" placeholder="输入你的句子..." value="{{stepResults[idx].userInput}}" bindinput="onStepInput" data-index="{{idx}}"></input>
+            <view class="step-btn check" bindtap="checkStep" data-index="{{idx}}">✅</view>
+            <view class="step-btn hint" bindtap="showStepHint" data-index="{{idx}}">💡</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 下一句按钮 -->
+      <view class="next-btn" bindtap="nextProgressiveSentence">
+        <text>下一句 →</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 引导造句（替换练习） ==================== -->
+  <block wx:elif="{{currentMode === 'guided' && guidedSentence}}">
+    <view class="guided-panel">
+      
+      <!-- 原句展示 -->
+      <view class="source-sentence-card">
+        <view class="source-label">📝 原句</view>
+        <view class="source-english">
+          <text wx:for="{{replaceableWords}}" wx:key="index" wx:for-index="idx"
+                class="word-token {{item.replaceable ? 'replaceable' : ''}} {{selectedWord === idx ? 'selected' : ''}}"
+                bindtap="selectReplaceWord" data-index="{{idx}}">{{item.word}} </text>
+        </view>
+        <view class="source-chinese">{{guidedSentence.chinese}}</view>
+        <view class="replace-hint">💡 点击蓝色高亮的词可以替换</view>
+      </view>
+
+      <!-- 替换选项弹窗 -->
+      <view class="replace-overlay {{showReplaceOptions ? 'show' : ''}}" bindtap="closeReplaceOptions"></view>
+      <view class="replace-panel {{showReplaceOptions ? 'show' : ''}}">
+        <view class="replace-title">🔄 替换建议</view>
+        <view class="replace-list">
+          <view class="replace-item" wx:for="{{replaceOptions}}" wx:key="*this" bindtap="applyReplaceWord" data-word="{{item}}">
+            <text>{{item}}</text>
+          </view>
+          <view wx:if="{{replaceOptions.length === 0}}" class="replace-empty">
+            <text>暂无替换建议，试试自己输入吧</text>
+          </view>
+        </view>
+        <view class="replace-close" bindtap="closeReplaceOptions">关闭</view>
+      </view>
+
+      <!-- 输入区 -->
+      <view class="guided-input-area">
+        <textarea class="guided-input" placeholder="在这里修改句子..." value="{{guidedInput}}" bindinput="onGuidedInput" maxlength="500"></textarea>
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="submit-btn" bindtap="submitGuidedSentence">
+        <text>提交句子</text>
+      </view>
+
+      <!-- 下一句 -->
+      <view class="next-btn secondary" bindtap="newGuidedSentence">
+        <text>换一句 →</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 我的句子集 ==================== -->
+  <view class="my-sentences-section">
+    <view class="section-header">
+      <text class="section-icon">📖</text>
+      <text class="section-title">我的句子集</text>
+      <text class="section-count">{{mySentences.length}}句</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{mySentences.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/pony-writing.png" mode="aspectFit"></image>
+      <text class="empty-text">还没有句子，开始练习吧！</text>
+    </view>
+
+    <!-- 句子列表 -->
+    <view class="sentence-list">
+      <view class="sentence-item" wx:for="{{mySentences}}" wx:key="id" wx:for-item="item">
+        <view class="sentence-top">
+          <text class="sentence-content">{{item.content}}</text>
+          <view class="sentence-meta">
+            <text class="sentence-date">{{item.date}}</text>
+            <text class="sentence-mode-tag {{item.mode}}">{{item.mode === 'progressive' ? '渐进' : '替换'}}</text>
+          </view>
+        </view>
+        <view class="sentence-grammar">
+          <text class="grammar-text">{{item.grammarNote}}</text>
+        </view>
+        <view class="sentence-actions">
+          <view class="action-btn" bindtap="editSentence" data-id="{{item.id}}">✏️ 编辑</view>
+          <view class="action-btn" bindtap="readAloud" data-text="{{item.content}}">🔊 朗读</view>
+          <view class="action-btn danger" bindtap="deleteSentence" data-id="{{item.id}}">🗑️ 删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 提示弹窗 ==================== -->
+  <view class="hint-overlay {{showHint ? 'show' : ''}}" bindtap="closeHint"></view>
+  <view class="hint-panel {{showHint ? 'show' : ''}}">
+    <view class="hint-content">{{hintContent}}</view>
+    <view class="hint-close" bindtap="closeHint">知道了</view>
+  </view>
+
+</view>

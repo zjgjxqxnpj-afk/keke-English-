@@ -1,0 +1,599 @@
+/* 可可英语 - 造句页面样式 */
+page {
+  background-color: #F8F6FF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.page-container {
+  padding-bottom: 40rpx;
+}
+
+/* ==================== 模式切换胶囊 ==================== */
+.mode-switcher {
+  display: flex;
+  padding: 24rpx 30rpx 20rpx;
+  gap: 16rpx;
+}
+
+.mode-capsule {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 50rpx;
+  border: 2rpx solid #E8E0F0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.mode-capsule.active {
+  background: linear-gradient(135deg, #A78BFA 0%, #8B6FE8 100%);
+  border-color: #A78BFA;
+  box-shadow: 0 4rpx 16rpx rgba(167, 139, 250, 0.35);
+}
+
+.mode-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.mode-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #888888;
+}
+
+.mode-capsule.active .mode-label {
+  color: #FFFFFF;
+}
+
+/* ==================== 渐进式造句 ==================== */
+.progressive-panel {
+  padding: 0 30rpx;
+}
+
+/* 目标句卡片 */
+.target-sentence-card {
+  background: linear-gradient(135deg, #F5F0FF 0%, #EDE5FF 100%);
+  border: 2rpx solid #D4C5F5;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.target-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #A78BFA;
+  margin-bottom: 12rpx;
+}
+
+.target-english {
+  font-size: 30rpx;
+  color: #4A4A6A;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.target-chinese {
+  font-size: 26rpx;
+  color: #9999BB;
+  margin-top: 10rpx;
+  line-height: 1.6;
+}
+
+/* 步骤列表 */
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.step-item {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.step-badge {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #F0EBFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #A78BFA;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.step-badge.done {
+  background: #A78BFA;
+  color: #FFFFFF;
+}
+
+.step-hint {
+  font-size: 26rpx;
+  color: #666688;
+  line-height: 1.4;
+}
+
+.step-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.step-input {
+  flex: 1;
+  height: 72rpx;
+  background: #F8F6FF;
+  border: 2rpx solid #E8E0F0;
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #333355;
+  box-sizing: border-box;
+}
+
+.step-input:focus {
+  border-color: #A78BFA;
+  box-shadow: 0 0 0 4rpx rgba(167, 139, 250, 0.12);
+}
+
+.step-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.step-btn.check {
+  background: #F0FDF4;
+  border: 1rpx solid #BBF7D0;
+}
+
+.step-btn.hint {
+  background: #FFF7ED;
+  border: 1rpx solid #FED7AA;
+}
+
+.step-btn:active {
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+/* 下一句按钮 */
+.next-btn {
+  margin-top: 24rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #A78BFA 0%, #8B6FE8 100%);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(167, 139, 250, 0.3);
+}
+
+.next-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.next-btn.secondary {
+  background: #F0EBFF;
+  color: #A78BFA;
+  box-shadow: none;
+  margin-top: 12rpx;
+}
+
+/* ==================== 引导造句 ==================== */
+.guided-panel {
+  padding: 0 30rpx;
+}
+
+.source-sentence-card {
+  background: linear-gradient(135deg, #F5F0FF 0%, #EDE5FF 100%);
+  border: 2rpx solid #D4C5F5;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.source-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #A78BFA;
+  margin-bottom: 12rpx;
+}
+
+.source-english {
+  font-size: 30rpx;
+  color: #4A4A6A;
+  line-height: 1.8;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.word-token {
+  display: inline;
+}
+
+.word-token.replaceable {
+  color: #7C5CFC;
+  font-weight: 600;
+  border-bottom: 2rpx dashed #A78BFA;
+  padding-bottom: 2rpx;
+}
+
+.word-token.selected {
+  background: #A78BFA;
+  color: #FFFFFF;
+  border-radius: 6rpx;
+  padding: 0 4rpx;
+  border-bottom: none;
+}
+
+.source-chinese {
+  font-size: 26rpx;
+  color: #9999BB;
+  margin-top: 10rpx;
+  line-height: 1.6;
+}
+
+.replace-hint {
+  font-size: 22rpx;
+  color: #A78BFA;
+  margin-top: 12rpx;
+}
+
+/* 替换选项弹窗 */
+.replace-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.replace-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.replace-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 30rpx;
+  z-index: 101;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.replace-panel.show {
+  transform: translateY(0);
+}
+
+.replace-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4A4A6A;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.replace-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.replace-item {
+  padding: 16rpx 28rpx;
+  background: #F5F0FF;
+  border: 1rpx solid #D4C5F5;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  color: #7C5CFC;
+  font-weight: 500;
+}
+
+.replace-item:active {
+  background: #A78BFA;
+  color: #FFFFFF;
+}
+
+.replace-empty {
+  padding: 20rpx;
+  color: #9999BB;
+  font-size: 26rpx;
+}
+
+.replace-close {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #9999BB;
+  padding: 16rpx;
+}
+
+/* 输入区 */
+.guided-input-area {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+}
+
+.guided-input {
+  width: 100%;
+  min-height: 140rpx;
+  background: #F8F6FF;
+  border: 2rpx solid #E8E0F0;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #333355;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+.guided-input:focus {
+  border-color: #A78BFA;
+  box-shadow: 0 0 0 4rpx rgba(167, 139, 250, 0.12);
+}
+
+/* 提交按钮 */
+.submit-btn {
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #A78BFA 0%, #8B6FE8 100%);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(167, 139, 250, 0.3);
+}
+
+.submit-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+/* ==================== 我的句子集 ==================== */
+.my-sentences-section {
+  padding: 0 30rpx;
+  margin-top: 40rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  padding: 0 0 20rpx;
+}
+
+.section-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4A4A6A;
+  flex: 1;
+}
+
+.section-count {
+  font-size: 22rpx;
+  color: #A78BFA;
+  background: #F0EBFF;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #BBBBCC;
+}
+
+/* 句子列表 */
+.sentence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.sentence-item {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.sentence-top {
+  margin-bottom: 12rpx;
+}
+
+.sentence-content {
+  display: block;
+  font-size: 28rpx;
+  color: #333355;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.sentence-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.sentence-date {
+  font-size: 20rpx;
+  color: #BBBBCC;
+}
+
+.sentence-mode-tag {
+  font-size: 20rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 16rpx;
+}
+
+.sentence-mode-tag.progressive {
+  color: #A78BFA;
+  background: #F0EBFF;
+}
+
+.sentence-mode-tag.guided {
+  color: #F59E0B;
+  background: #FEF3C7;
+}
+
+.sentence-grammar {
+  background: #F8F6FF;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.grammar-text {
+  font-size: 22rpx;
+  color: #666688;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.sentence-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #666688;
+  padding: 12rpx 0;
+  background: #F5F3FF;
+  border-radius: 14rpx;
+}
+
+.action-btn:active {
+  opacity: 0.7;
+}
+
+.action-btn.danger {
+  color: #EF4444;
+  background: #FEF2F2;
+}
+
+/* ==================== 提示弹窗 ==================== */
+.hint-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hint-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hint-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx;
+  z-index: 201;
+  width: 600rpx;
+  max-width: 85vw;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.hint-panel.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hint-content {
+  font-size: 28rpx;
+  color: #4A4A6A;
+  line-height: 1.8;
+  white-space: pre-line;
+  margin-bottom: 24rpx;
+}
+
+.hint-close {
+  text-align: center;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #A78BFA 0%, #8B6FE8 100%);
+  padding: 16rpx 0;
+  border-radius: 30rpx;
+  font-weight: 500;
+}
+
+.hint-close:active {
+  opacity: 0.9;
+}

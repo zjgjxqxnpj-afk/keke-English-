@@ -1,0 +1,5 @@
+<!-- 可可英语 - App Shell -->
+<view class="page-container">
+  <!-- 页面内容由各页面填充 -->
+  <slot></slot>
+</view>

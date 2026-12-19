@@ -1,0 +1,934 @@
+/* 可可英语 - 阅读页面样式 */
+page {
+  background-color: #FFF5EE;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.page-container {
+  padding-bottom: 40rpx;
+}
+
+/* 鼓励语横幅 */
+.encouragement-banner {
+  background: linear-gradient(135deg, #D4A5FF 0%, #C088F0 100%);
+  padding: 30rpx 40rpx;
+  display: flex;
+  align-items: center;
+  border-radius: 0 0 40rpx 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(212, 165, 255, 0.3);
+}
+
+.pony-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+}
+
+.banner-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.banner-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.banner-subtitle {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 6rpx;
+}
+
+/* 视图切换 */
+.view-switcher {
+  display: flex;
+  padding: 30rpx 30rpx 20rpx;
+  gap: 20rpx;
+}
+
+.view-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  border: 2rpx solid #F0E0D8;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.view-btn.active {
+  background: linear-gradient(135deg, #FF9EB5 0%, #FFB6C9 100%);
+  border-color: #FF9EB5;
+  box-shadow: 0 4rpx 16rpx rgba(255, 158, 181, 0.35);
+}
+
+.view-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.view-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #666666;
+}
+
+.view-btn.active .view-label {
+  color: #FFFFFF;
+}
+
+/* 通用区块标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4A4A4A;
+}
+
+.section-icon {
+  margin-right: 12rpx;
+  font-size: 32rpx;
+}
+
+.section-count {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #C4A4A4;
+  font-weight: 400;
+}
+
+.section-action {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #FF9EB5;
+  padding: 8rpx 16rpx;
+  background: #FFF0F3;
+  border-radius: 30rpx;
+}
+
+.action-icon {
+  font-size: 28rpx;
+  margin-right: 6rpx;
+  font-weight: 600;
+}
+
+/* 书籍纵向列表 */
+.book-section {
+  margin-bottom: 10rpx;
+}
+
+.book-list {
+  padding: 0 24rpx 20rpx;
+}
+
+.book-card-v {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.book-card-v:active {
+  transform: scale(0.98);
+  box-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-cover-wrap {
+  position: relative;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.card-cover {
+  width: 140rpx;
+  height: 200rpx;
+  background: linear-gradient(135deg, #FF9EB5, #D4A5FF);
+  display: block;
+}
+
+.card-level-badge {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  font-size: 18rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 12rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.level-beginner {
+  background: linear-gradient(135deg, #4CAF50, #66BB6A);
+}
+
+.level-intermediate {
+  background: linear-gradient(135deg, #FF9800, #FFB74D);
+}
+
+.level-advanced {
+  background: linear-gradient(135deg, #F44336, #EF5350);
+}
+
+.card-body {
+  flex: 1;
+  padding: 16rpx 18rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.card-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.card-author {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.card-stats {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.stat-item {
+  font-size: 22rpx;
+  color: #888888;
+}
+
+.card-tags {
+  display: flex;
+  gap: 6rpx;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.card-tag {
+  font-size: 20rpx;
+  color: #D4A5FF;
+  background: #F8F0FF;
+  padding: 2rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #CCCCCC;
+  text-align: center;
+  padding: 0 60rpx;
+  line-height: 1.6;
+}
+
+/* 用户上传书籍列表 */
+.user-book-list {
+  padding: 0 30rpx;
+}
+
+.user-book-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.user-book-cover {
+  width: 100rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background: linear-gradient(135deg, #D4A5FF, #FF9EB5);
+  flex-shrink: 0;
+}
+
+.user-book-info {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+
+.user-book-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-book-date {
+  display: block;
+  font-size: 22rpx;
+  color: #BBBBBB;
+  margin-top: 4rpx;
+}
+
+.user-book-progress {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 10rpx;
+}
+
+.user-book-progress .progress-bar-bg {
+  flex: 1;
+  height: 12rpx;
+  background: #F0E0D8;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.user-book-progress .progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF9EB5, #D4A5FF);
+  border-radius: 6rpx;
+}
+
+.user-book-progress .progress-text {
+  font-size: 22rpx;
+  color: #999999;
+  min-width: 50rpx;
+  text-align: right;
+}
+
+.user-book-actions {
+  margin-left: 12rpx;
+}
+
+.book-action-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF0F3;
+  border-radius: 50%;
+  font-size: 28rpx;
+}
+
+/* ===== 目录视图 ===== */
+.toc-view {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 180rpx);
+  background: #FFFFFF;
+  border-radius: 30rpx 30rpx 0 0;
+  margin: 0 20rpx;
+  overflow: hidden;
+}
+
+.toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #F0E8E5;
+}
+
+.toc-back {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 16rpx;
+  background: #F9F5F3;
+  border-radius: 30rpx;
+}
+
+.toc-back:active {
+  opacity: 0.7;
+}
+
+.toc-back-icon {
+  font-size: 36rpx;
+  color: #FF9EB5;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.toc-back-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.toc-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0 16rpx;
+}
+
+.toc-header-right {
+  display: flex;
+}
+
+/* 书籍封面信息 */
+.toc-book-info {
+  display: flex;
+  padding: 30rpx;
+  gap: 24rpx;
+  background: linear-gradient(135deg, #FFF5F7 0%, #F8F0FF 100%);
+  border-bottom: 1rpx solid #F0E8E5;
+}
+
+.toc-cover {
+  width: 140rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #FF9EB5, #D4A5FF);
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.toc-book-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.toc-book-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.toc-book-author {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 6rpx;
+}
+
+.toc-book-stats {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 10rpx;
+}
+
+.toc-stat {
+  font-size: 22rpx;
+  color: #888888;
+}
+
+.toc-progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: #F0E0D8;
+  border-radius: 4rpx;
+  margin-top: 14rpx;
+  overflow: hidden;
+}
+
+.toc-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF9EB5, #D4A5FF);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.toc-progress-text {
+  font-size: 20rpx;
+  color: #C4A4A4;
+  margin-top: 6rpx;
+}
+
+/* 章节列表 */
+.toc-chapter-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16rpx 0;
+}
+
+.toc-chapter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #F8F5F3;
+  transition: all 0.2s ease;
+}
+
+.toc-chapter-item:active {
+  background: #FFF5F7;
+}
+
+.toc-chapter-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.toc-chapter-num {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F9F5F3;
+  border-radius: 50%;
+  font-size: 22rpx;
+  color: #999999;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.toc-chapter-num.toc-read {
+  background: linear-gradient(135deg, #4CAF50, #66BB6A);
+  color: #FFFFFF;
+  font-size: 24rpx;
+}
+
+.toc-chapter-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.toc-chapter-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.toc-chapter-desc {
+  display: block;
+  font-size: 22rpx;
+  color: #AAAAAA;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-chapter-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.toc-chapter-words {
+  font-size: 20rpx;
+  color: #CCCCCC;
+}
+
+.toc-chapter-arrow {
+  font-size: 32rpx;
+  color: #DDDDDD;
+  font-weight: 300;
+}
+
+/* 开始阅读按钮 */
+.toc-start-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin: 20rpx 30rpx 30rpx;
+  padding: 24rpx 0;
+  background: linear-gradient(135deg, #FF9EB5, #FFB6C9);
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 158, 181, 0.35);
+}
+
+.toc-start-btn:active {
+  opacity: 0.85;
+}
+
+.toc-start-icon {
+  font-size: 32rpx;
+}
+
+.toc-start-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* ===== 阅读视图 ===== */
+.reading-view {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 180rpx);
+  overflow: hidden;
+}
+
+/* 阅读头部 */
+.reading-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0E8E5;
+}
+
+.reading-header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.reading-book-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.reading-chapter {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.reading-header-right {
+  display: flex;
+  gap: 16rpx;
+}
+
+.header-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F9F5F3;
+  border-radius: 50%;
+  font-size: 28rpx;
+}
+
+/* 阅读工具栏 */
+.reading-toolbar {
+  display: flex;
+  padding: 16rpx 30rpx;
+  gap: 16rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0E8E5;
+}
+
+.toolbar-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 0;
+  background: #F9F5F3;
+  border-radius: 16rpx;
+  gap: 8rpx;
+}
+
+.toolbar-btn.primary {
+  background: linear-gradient(135deg, #FF9EB5, #FFB6C9);
+  box-shadow: 0 2rpx 10rpx rgba(255, 158, 181, 0.3);
+}
+
+.toolbar-btn.primary .btn-label {
+  color: #FFFFFF;
+}
+
+.btn-icon {
+  font-size: 28rpx;
+}
+
+.btn-label {
+  font-size: 24rpx;
+  color: #666666;
+  font-weight: 500;
+}
+
+/* 阅读内容 - scroll-view 必须有固定高度才能滚动 */
+.reading-content {
+  height: calc(100vh - 180rpx - 120rpx - 100rpx);
+  padding: 30rpx;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.reading-paragraph {
+  margin-bottom: 24rpx;
+}
+
+.paragraph-text {
+  font-size: 32rpx;
+  line-height: 2;
+  color: #333333;
+  text-align: justify;
+}
+
+.sentence-text {
+  cursor: pointer;
+  padding: 4rpx 2rpx;
+  border-radius: 6rpx;
+  transition: all 0.2s ease;
+}
+
+.sentence-text:active {
+  background: rgba(255, 158, 181, 0.2);
+}
+
+.sentence-text.selected {
+  background: rgba(255, 158, 181, 0.25);
+  border-bottom: 3rpx solid #FF9EB5;
+}
+
+/* 句子分析面板 */
+.sentence-analysis {
+  background: #FFFFFF;
+  border-radius: 30rpx 30rpx 0 0;
+  padding: 30rpx;
+  box-shadow: 0 -8rpx 30rpx rgba(0, 0, 0, 0.1);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.analysis-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4A4A4A;
+}
+
+.analysis-close {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  border-radius: 50%;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.analysis-sentence {
+  font-size: 30rpx;
+  color: #D4A5FF;
+  font-style: italic;
+  padding: 16rpx 20rpx;
+  background: #F8F0FF;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  line-height: 1.8;
+}
+
+.analysis-section {
+  margin-bottom: 16rpx;
+}
+
+.analysis-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #FF9EB5;
+  margin-bottom: 8rpx;
+}
+
+.analysis-text {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.8;
+}
+
+.analysis-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.analysis-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 26rpx;
+  color: #666666;
+  background: #F9F5F3;
+  border-radius: 16rpx;
+}
+
+.analysis-btn.primary {
+  background: linear-gradient(135deg, #D4A5FF, #C088F0);
+  color: #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(212, 165, 255, 0.3);
+}
+
+.analysis-btn:active {
+  opacity: 0.8;
+}
+
+/* 阅读设置 */
+.settings-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 100;
+}
+
+.reading-settings {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 30rpx 30rpx 0 0;
+  padding: 40rpx 30rpx;
+  z-index: 101;
+  box-shadow: 0 -8rpx 30rpx rgba(0, 0, 0, 0.15);
+}
+
+.settings-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F0EE;
+}
+
+.setting-label {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.setting-control {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.size-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F9F5F3;
+  border-radius: 50%;
+  font-size: 24rpx;
+  color: #666666;
+  font-weight: 600;
+}
+
+.size-value {
+  font-size: 28rpx;
+  color: #333333;
+  min-width: 60rpx;
+  text-align: center;
+  font-weight: 600;
+}
+
+.theme-options {
+  display: flex;
+  gap: 12rpx;
+}
+
+.theme-btn {
+  padding: 12rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666666;
+  background: #F5F5F5;
+}
+
+.theme-btn.active {
+  background: #FF9EB5;
+  color: #FFFFFF;
+}
+
+/* 主题变体 */
+.theme-warm .reading-content {
+  background: #FFF8F0;
+}
+
+.theme-warm .paragraph-text {
+  color: #5C4A3A;
+}
+
+.theme-dark .reading-content {
+  background: #2C2C2C;
+}
+
+.theme-dark .paragraph-text {
+  color: #E0E0E0;
+}
+
+.theme-dark .reading-header,
+.theme-dark .reading-toolbar {
+  background: #3A3A3A;
+  border-color: #4A4A4A;
+}
+
+.theme-dark .reading-book-title {
+  color: #E0E0E0;
+}

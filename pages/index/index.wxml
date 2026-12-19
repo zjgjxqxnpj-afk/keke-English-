@@ -1,0 +1,145 @@
+<!-- ============================================ -->
+<!-- 可可英语 - 首页                              -->
+<!-- ============================================ -->
+
+<!-- 顶部问候区 -->
+<view class="greeting-section">
+  <view class="greeting-avatar">
+    <image class="pony-avatar" src="/images/pony.png" mode="aspectFit" />
+  </view>
+  <view class="greeting-text-box">
+    <text class="greeting-time">{{greeting}}</text>
+    <text class="greeting-name">小可可</text>
+    <text class="greeting-encourage">{{encourageMsg}}</text>
+  </view>
+</view>
+
+<!-- 每日学习进度 -->
+<view class="progress-section">
+  <view class="progress-header">
+    <text class="progress-title">今日学习</text>
+    <text class="progress-ratio">{{dailyProgress.completed}}/{{dailyProgress.total}}</text>
+  </view>
+  <view class="progress-bar-bg">
+    <view class="progress-bar-fill" style="width: {{dailyProgress.percent}}%;"></view>
+  </view>
+  <view class="progress-stats">
+    <text class="stat-item">🔥 已连续 {{streakDays}} 天</text>
+    <text class="stat-item">⭐ {{totalStars}} 颗星</text>
+  </view>
+</view>
+
+<!-- 三大核心入口 -->
+<view class="entry-section">
+  <view class="section-title-row">
+    <text class="section-title">今日任务</text>
+    <text class="section-more" bindtap="onMoreTasks">查看全部 ›</text>
+  </view>
+
+  <view class="entry-cards">
+    <!-- 听句 -->
+    <view class="entry-card card-listen" bindtap="onNavigate" data-page="listen">
+      <view class="card-icon-wrap">
+        <text class="card-icon">🎧</text>
+      </view>
+      <text class="card-name">听句</text>
+      <text class="card-desc">磨耳朵，练语感</text>
+      <view class="card-badge" wx:if="{{listenBadge > 0}}">
+        <text class="badge-text">{{listenBadge}}</text>
+      </view>
+    </view>
+
+    <!-- 造句 -->
+    <view class="entry-card card-speak" bindtap="onNavigate" data-page="sentence">
+      <view class="card-icon-wrap">
+        <text class="card-icon">✍️</text>
+      </view>
+      <text class="card-name">造句</text>
+      <text class="card-desc">开口说，大胆写</text>
+      <view class="card-badge" wx:if="{{speakBadge > 0}}">
+        <text class="badge-text">{{speakBadge}}</text>
+      </view>
+    </view>
+
+    <!-- 阅读 -->
+    <view class="entry-card card-read" bindtap="onNavigate" data-page="reading">
+      <view class="card-icon-wrap">
+        <text class="card-icon">📖</text>
+      </view>
+      <text class="card-name">阅读</text>
+      <text class="card-desc">读故事，涨知识</text>
+      <view class="card-badge" wx:if="{{readBadge > 0}}">
+        <text class="badge-text">{{readBadge}}</text>
+      </view>
+    </view>
+
+    <!-- 语法 -->
+    <view class="entry-card card-grammar" bindtap="onNavigate" data-page="grammar">
+      <view class="card-icon-wrap">
+        <text class="card-icon">📚</text>
+      </view>
+      <text class="card-name">语法</text>
+      <text class="card-desc">系统学，打基础</text>
+    </view>
+
+    <!-- 单词 -->
+    <view class="entry-card card-words" bindtap="onNavigate" data-page="words">
+      <view class="card-icon-wrap">
+        <text class="card-icon">📝</text>
+      </view>
+      <text class="card-name">单词</text>
+      <text class="card-desc">背词汇，扩积累</text>
+    </view>
+  </view>
+</view>
+
+<!-- 联想推荐 -->
+<view class="recommend-section">
+  <view class="section-title-row">
+    <text class="section-title">✨ 联想推荐</text>
+    <text class="section-more" bindtap="onMoreRecommend">换一批 ›</text>
+  </view>
+
+  <scroll-view class="recommend-scroll" scroll-x enable-flex>
+    <view
+      class="recommend-item"
+      wx:for="{{recommendList}}"
+      wx:key="id"
+      bindtap="onRecommendTap"
+      data-item="{{item}}"
+    >
+      <image class="recommend-img" src="{{item.image}}" mode="aspectFill" />
+      <view class="recommend-info">
+        <text class="recommend-tag">{{item.tag}}</text>
+        <text class="recommend-title">{{item.title}}</text>
+        <text class="recommend-brief">{{item.brief}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 学习统计 -->
+<view class="stats-section">
+  <view class="section-title-row">
+    <text class="section-title">📊 学习统计</text>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stats-card">
+      <text class="stats-number">{{stats.totalSessions}}</text>
+      <text class="stats-label">总学习次数</text>
+    </view>
+    <view class="stats-card">
+      <text class="stats-number">{{stats.thisWeek}}</text>
+      <text class="stats-label">本周学习</text>
+    </view>
+    <view class="stats-card">
+      <text class="stats-number">{{stats.sentences}}</text>
+      <text class="stats-label">积累句子</text>
+    </view>
+    <view class="stats-card">
+      <text class="stats-number">{{stats.words}}</text>
+      <text class="stats-label">掌握词汇</text>
+    </view>
+  </view>
+</view>

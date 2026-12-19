@@ -1,0 +1,196 @@
+<!-- ============================================ -->
+<!-- 可可英语 - 听句页面                          -->
+<!-- 300 个生活化句子 + 主题筛选 + 语法分析       -->
+<!-- ============================================ -->
+
+<!-- 顶部统计栏 -->
+<view class="stats-bar">
+  <view class="stat-item">
+    <text class="stat-number">{{stats.learned}}</text>
+    <text class="stat-label">已学</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item">
+    <text class="stat-number">{{stats.favorited}}</text>
+    <text class="stat-label">收藏</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item">
+    <text class="stat-number">{{sentences.length}}</text>
+    <text class="stat-label">本主题</text>
+  </view>
+</view>
+
+<!-- 主题筛选栏 -->
+<scroll-view class="topic-bar" scroll-x>
+  <view
+    class="topic-item {{activeTopic === item.key ? 'topic-active' : ''}}"
+    wx:for="{{topics}}"
+    wx:key="key"
+    data-topic="{{item.key}}"
+    bindtap="onTopicChange"
+  >
+    <text class="topic-name">{{item.emoji}} {{item.name}}</text>
+  </view>
+</scroll-view>
+
+<!-- 主内容区 -->
+<view
+  class="main-content"
+  bindtouchstart="onTouchStart"
+  bindtouchend="onTouchEnd"
+>
+  <!-- 句子卡片 -->
+  <view class="sentence-card">
+    <!-- 主题标签 -->
+    <view class="card-topic-tag">
+      <text>{{currentSentence.topicEmoji}} {{currentSentence.topicName}}</text>
+    </view>
+
+    <!-- 英文句子 -->
+    <view class="card-english">
+      <text class="english-text">{{currentSentence.english}}</text>
+    </view>
+
+    <!-- 翻译框（点击切换） -->
+    <view class="card-translation" bindtap="onToggleTranslation">
+      <text wx:if="{{showTranslation && currentSentence.chinese}}" class="translation-text">{{currentSentence.chinese}}</text>
+      <text wx:elif="{{showTranslation && !currentSentence.chinese}}" class="translation-text">暂无翻译</text>
+      <text wx:else class="translation-hint">👆 点击查看翻译</text>
+    </view>
+
+    <!-- 进度指示 -->
+    <view class="card-progress">
+      <text class="progress-text">{{currentIndex + 1}} / {{sentences.length}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="action-section">
+    <view class="action-row">
+      <!-- 播放 -->
+      <view class="action-btn btn-play {{isPlaying ? 'btn-playing' : ''}}" bindtap="onPlay">
+        <text class="action-icon">{{isPlaying ? '🔊' : '▶️'}}</text>
+        <text class="action-label">{{isPlaying ? '播放中' : '播放'}}</text>
+      </view>
+
+      <!-- 语法 -->
+      <view class="action-btn btn-grammar" bindtap="onGrammar">
+        <text class="action-icon">📐</text>
+        <text class="action-label">语法</text>
+      </view>
+
+      <!-- 收藏 -->
+      <view class="action-btn {{isFavorited ? 'btn-favorited' : 'btn-favorite'}}" bindtap="onToggleFavorite">
+        <text class="action-icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+        <text class="action-label">{{isFavorited ? '已收藏' : '收藏'}}</text>
+      </view>
+
+      <!-- 下一句 -->
+      <view class="action-btn btn-next" bindtap="onNextSentence">
+        <text class="action-icon">⏭️</text>
+        <text class="action-label">下一句</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 你的想法 - 自由输入区 -->
+  <view class="thought-section">
+    <view class="section-label-row">
+      <text class="section-label">💭 你的想法</text>
+      <text class="section-hint">记录你的感受或联想</text>
+    </view>
+    <textarea
+      class="thought-input"
+      placeholder="这句话让你想到了什么？写下来吧..."
+      value="{{userThought}}"
+      bindinput="onThoughtInput"
+      maxlength="500"
+      auto-height
+    />
+    <view class="thought-count">{{userThought.length}}/500</view>
+  </view>
+
+  <!-- 尝试自己写句子 -->
+  <view class="write-section">
+    <view class="section-label-row">
+      <text class="section-label">✏️ 尝试自己写句子</text>
+      <text class="section-hint">用今天学的句型造个句</text>
+    </view>
+    <textarea
+      class="write-input"
+      placeholder="试着用英语写一个类似的句子吧～"
+      value="{{userSentence}}"
+      bindinput="onSentenceInput"
+      maxlength="300"
+      auto-height
+    />
+    <view class="write-count">{{userSentence.length}}/300</view>
+
+    <view class="write-actions">
+      <button class="btn-submit" bindtap="onSubmitSentence">
+        提交句子
+      </button>
+      <button class="btn-my-sentences" bindtap="onShowMySentences">
+        📋 我的句子集
+      </button>
+    </view>
+  </view>
+
+  <!-- 滑动提示 -->
+  <view class="swipe-hint">
+    <text>← 左右滑动切换句子 →</text>
+  </view>
+</view>
+
+<!-- 语法分析弹窗 -->
+<view class="grammar-modal {{showGrammar ? 'modal-show' : ''}}" bindtap="onCloseGrammar">
+  <view class="grammar-modal-content" catchtap="stopPropagation">
+    <view class="grammar-modal-header">
+      <text class="grammar-modal-title">📐 语法分析</text>
+      <text class="grammar-modal-close" bindtap="onCloseGrammar">✕</text>
+    </view>
+    <scroll-view class="grammar-modal-body" scroll-y>
+      <view class="grammar-item" wx:for="{{grammarAnalysis}}" wx:key="index">
+        <text class="grammar-point">{{item.point}}</text>
+        <text class="grammar-explain">{{item.explain}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 我的句子集弹窗 -->
+<view class="sentences-modal {{showMySentences ? 'modal-show' : ''}}" bindtap="onCloseMySentences">
+  <view class="sentences-modal-content" catchtap="stopPropagation">
+    <view class="sentences-modal-header">
+      <text class="sentences-modal-title">📋 我的句子集</text>
+      <text class="sentences-modal-close" bindtap="onCloseMySentences">✕</text>
+    </view>
+    <view class="sentences-modal-stats">
+      <text class="sentences-modal-count">共 {{mySentences.length}} 个句子</text>
+    </view>
+    <scroll-view class="sentences-modal-body" scroll-y>
+      <view wx:if="{{mySentences.length === 0}}" class="sentences-empty">
+        <text class="sentences-empty-icon">✍️</text>
+        <text class="sentences-empty-text">还没有提交过句子</text>
+        <text class="sentences-empty-hint">在下方写一个句子试试吧～</text>
+      </view>
+      <view
+        class="sentence-record"
+        wx:for="{{mySentences}}"
+        wx:key="id"
+        wx:for-item="record"
+      >
+        <view class="record-header">
+          <text class="record-index">#{{index + 1}}</text>
+          <text class="record-time">{{record.date}}</text>
+        </view>
+        <text class="record-sentence">{{record.content}}</text>
+        <view class="record-source">
+          <text class="record-source-label">来源：</text>
+          <text class="record-source-text">{{record.sourceEn}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/listen/listen",
+    "pages/sentence/sentence",
+    "pages/reading/reading",
+    "pages/grammar/grammar",
+    "pages/words/words",
+    "pages/profile/profile"
+  ],
+  "plugins": {
+    "WechatSI": {
+      "provider": "wx069ba97219f66d99",
+      "version": "0.3.3"
+    }
+  },
+  "window": {
+    "navigationBarTitleText": "可可英语",
+    "navigationBarBackgroundColor": "#FFF5EE",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF5EE",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#C4A4A4",
+    "selectedColor": "#FF9EB5",
+    "backgroundColor": "#FFF5EE",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/listen/listen",
+        "text": "听句",
+        "iconPath": "images/tab_listen.png",
+        "selectedIconPath": "images/tab_listen_active.png"
+      },
+      {
+        "pagePath": "pages/sentence/sentence",
+        "text": "造句",
+        "iconPath": "images/tab_sentence.png",
+        "selectedIconPath": "images/tab_sentence_active.png"
+      },
+      {
+        "pagePath": "pages/reading/reading",
+        "text": "阅读",
+        "iconPath": "images/tab_reading.png",
+        "selectedIconPath": "images/tab_reading_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab_profile.png",
+        "selectedIconPath": "images/tab_profile_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
